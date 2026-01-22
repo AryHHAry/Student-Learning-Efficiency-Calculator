@@ -1,0 +1,45 @@
+# Git commands untuk fix dan commit
+
+# Stage perubahan
+git add requirements.txt runtime.txt .python-version README.md DEPLOYMENT.md setup.sh
+
+# Commit dengan pesan fix
+git commit -m "Fix: Update dependencies for Python 3.11 compatibility
+
+- Update numpy to >=1.26.0 (compatible with Python 3.11+)
+- Update all dependencies to use flexible version constraints
+- Add runtime.txt specifying Python 3.11.7
+- Add .python-version for local development
+- Update documentation with Python version requirements
+- Fix ModuleNotFoundError: distutils issue
+
+Streamlit Cloud now uses Python 3.13 by default, which is incompatible with numpy 1.24.3. This fix ensures compatibility by:
+1. Using numpy 1.26+ which supports Python 3.11-3.12
+2. Specifying Python 3.11.7 in runtime.txt
+3. Using flexible version constraints (>=) for future compatibility
+
+Tested on: Python 3.11.7
+Compatible with: Python 3.11.x, 3.12.x
+Not compatible with: Python 3.13+ (yet)"
+
+# Push ke repository
+git push origin main
+
+git add app.py utils.py
+git commit -m "Fix: Handle ZeroDivisionError in progress calculation
+
+- Fix division by zero when additional_time is 0 (target already reached)
+- Fix division by zero when study_hours is 0
+- Add proper handling for edge cases in progress projection
+- Add 'Target Already Reached' message in UI
+- Improve calculate_productivity to handle zero hours
+- Update generate_progress_projection with safety checks
+
+Fixes error: ZeroDivisionError in line 320
+Tested scenarios:
+- Current performance >= target score
+- Study hours = 0
+- Additional time = 0
+- Normal calculation flow"
+
+git push origin main
